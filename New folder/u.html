@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LENTERA — CATERING</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#f6b21a;
+  --muted:#f5f0ea;
+  --green:#1f4b2f;
+  --card-bg:#ffffff;
+  --radius:12px;
+  font-family: 'Nunito', sans-serif;
+  color:#0f1724;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--muted);min-height:100vh;font-size:16px}
+.container{padding:0 12px;margin:0 auto;max-width:500px}
+
+/* Header */
+header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  padding:24px 12px;
+  background:var(--green);
+  color:white;
+  border-radius:12px;
+  text-align:center;
+}
+header h1{font-size:24px;margin:0}
+header p{margin:6px 0 0;font-size:14px; color:#e7e7e7}
+
+/* Carousel */
+.section-title{margin:20px 0 10px;font-size:20px;color:var(--green);font-weight:700}
+.carousel-wrap{position:relative; overflow:hidden}
+.carousel{display:flex;gap:12px;transition:transform .3s ease}
+.card{min-width:250px;background:var(--card-bg);border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.card img{width:100%;height:180px;object-fit:cover;display:block;cursor:pointer}
+.card-body{padding:8px}
+.card-title{font-weight:700;font-size:14px;margin:0}
+
+/* Carousel nav */
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;z-index:10}
+.nav-left{left:5px}
+.nav-right{right:5px}
+
+/* Card list grid */
+.card-list{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+
+/* Footer */
+footer{padding:16px;text-align:center;font-size:14px;color:#333; margin-bottom:20px}
+
+/* Floating WhatsApp */
+.wa-fab{position:fixed; bottom:16px; right:16px; background:#25D366; color:white; width:50px; height:50px; border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:24px; text-decoration:none; box-shadow:0 4px 10px rgba(0,0,0,0.15); z-index:1000}
+
+/* Modal Lightbox */
+#imgModal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;align-items:center;justify-content:center;
+  z-index:10000;
+}
+#imgModal img{
+  max-width:95%; max-height:95%;
+  border-radius:12px;
+}
+#modalPrev,#modalNext{
+  position:fixed;top:50%;transform:translateY(-50%);
+  font-size:36px;color:white;background:rgba(0,0,0,0.4);
+  width:50px;height:50px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10001;
+}
+#modalPrev{left:10px} #modalNext{right:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div style="font-size:32px;font-weight:900;">LENTERA CATERING</div>
+    <h1>Berbagai Pilihan Paket</h1>
+    <p>Melayani berbagai acara & kebutuhan konsumsi</p>
+  </header>
+
+  <h2 class="section-title">Pilihan Paket</h2>
+  <div class="carousel-wrap">
+    <button class="nav-btn nav-left" id="prev">◀</button>
+    <div class="carousel" id="carousel">
+      <div class="card"><img src="images/WhatsApp Image 2025-12-10 at 09.37.57 (1).jpeg"><div class="card-body"><h3 class="card-title">Menu Nasi Ayam Bakar</h3></div></div>
+      <div class="card"><img src=""><div class="card-body"><h3 class="card-title">Menu Nasi Goreng</h3></div></div>
+      <div class="card"><img src=""><div class="card-body"><h3 class="card-title">Menu Sarapan Pagi</h3></div></div>
+      <div class="card"><img src=""><div class="card-body"><h3 class="card-title">Menu Khas Indonesia</h3></div></div>
+    </div>
+    <button class="nav-btn nav-right" id="next">▶</button>
+  </div>
+
+  <h2 class="section-title">Syukuri Dengan Kebuli</h2>
+  <div class="card-list">
+     <a href="https://postimg.cc/8FTKh2HF" target="_blank"></a>
+    <div class="card"><img src="https://images.unsplash.com/photo-1605487903522-6b267b9ab3f9?auto=format&fit=crop&w=800&q=60"><div class="card-body"><h3 class="card-title">Nasi Kebuli Box A</h3><div class="price">Rp 45.000</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1605487903522-6b267b9ab3f9?auto=format&fit=crop&w=800&q=50"><div class="card-body"><h3 class="card-title">Nasi Kebuli Box B</h3><div class="price">Rp 55.000</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1605487903522-6b267b9ab3f9?auto=format&fit=crop&w=800&q=40"><div class="card-body"><h3 class="card-title">Nasi Kebuli Spesial</h3><div class="price">Rp 68.000</div></div></div>
+  </div>
+
+  <footer>
+    Info lebih lanjut: hubungi admin — 0813-8125-9590
+  </footer>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/6281510414319" target="_blank" class="wa-fab">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:32px; height:32px;">
+</a>
+
+<!-- Modal Lightbox -->
+<div id="imgModal">
+  <div id="modalPrev">‹</div>
+  <img id="modalImg" src="">
+  <div id="modalNext">›</div>
+</div>
+
+<!-- Background music -->
+<audio id="bgm" src="https://files.catbox.moe/yufh1g.mp3" autoplay loop hidden></audio>
+
+<script>
+(function(){
+  // Carousel
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const carousel = document.getElementById('carousel');
+  let index = 0;
+  function update(){
+    const cardWidth = carousel.children[0].getBoundingClientRect().width + 12;
+    const maxIndex = carousel.children.length - 1;
+    index = Math.max(0, Math.min(index, maxIndex));
+    carousel.style.transform = `translateX(${-cardWidth*index}px)`;
+  }
+  prev.addEventListener('click',()=>{ index--; update(); });
+  next.addEventListener('click',()=>{ index++; update(); });
+  let startX=0; let dragging=false;
+  carousel.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; dragging=true; });
+  carousel.addEventListener('touchend', e=>{ dragging=false; let diff=startX-(e.changedTouches[0].clientX); if(diff>20) index++; else if(diff<-20) index--; update(); });
+
+  // Modal Lightbox
+  const modal = document.getElementById('imgModal');
+  const modalImg = document.getElementById('modalImg');
+  const images = document.querySelectorAll('.card img');
+  const prevBtn = document.getElementById('modalPrev');
+  const nextBtn = document.getElementById('modalNext');
+  let currentIndex = 0;
+
+  images.forEach((img,i)=>{
+    img.addEventListener('click',()=>{
+      currentIndex=i;
+      modal.style.display='flex';
+      modalImg.src = img.src;
+    });
+  });
+
+  modal.addEventListener('click',e=>{
+    if(e.target===modal) modal.style.display='none';
+  });
+
+  prevBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    currentIndex = (currentIndex-1+images.length)%images.length;
+    modalImg.src = images[currentIndex].src;
+  });
+  nextBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    currentIndex = (currentIndex+1)%images.length;
+    modalImg.src = images[currentIndex].src;
+  });
+})();
+</script>
+
+</body>
+</html>
